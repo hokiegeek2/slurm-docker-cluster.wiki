@@ -1,0 +1,1 @@
+The slurm-docker-cluster project is focused upon enabling slurm deployments of Chapel applications.

@@ -1,5 +1,32 @@
 The slurm-docker-cluster project is focused upon enabling slurm deployments of Chapel applications.
 
+**Various Slurm Commands**
+
+```
+# Check the status of the slurm cluster
+[root@slurmctld /]# sinfo
+PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST 
+normal*      up 5-00:00:00      1  alloc c1 
+normal*      up 5-00:00:00      1   idle c2 
+
+# Get list of active jobs
+[root@slurmctld /]# squeue
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON) 
+                24    normal       sh  arkouda  R   15:06:06      1 c1 
+[root@slurmctld /]# 
+
+# Cancel an active job 
+[root@slurmctld /]# scancel 24
+[root@slurmctld /]# squeue
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON) 
+[root@slurmctld /]# 
+
+# Get result of job
+scontrol show job
+
+```
+
+
 **Chapel Installation**
 
 1. Startup the cluster and shell into the slurmbctld container:
